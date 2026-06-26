@@ -1,0 +1,1065 @@
+<h2 class="sr-only">Sistema ERP para agencia de turismo receptivo con módulos de reservas, tours, guías, proveedores, CxC con anticipo y saldo, flujo de caja y reportes gerenciales</h2>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary);font-size:13px;background:var(--color-background-tertiary)}
+.layout{display:flex;height:100vh;min-height:700px}
+.side{width:200px;flex-shrink:0;background:var(--color-background-primary);border-right:0.5px solid var(--color-border-tertiary);display:flex;flex-direction:column}
+.brand{padding:14px 16px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.brand-name{font-size:13px;font-weight:500}
+.brand-sub{font-size:11px;color:var(--color-text-secondary);margin-top:1px}
+nav{flex:1;padding:6px 0;overflow-y:auto}
+.ni{display:flex;align-items:center;gap:8px;padding:7px 14px;cursor:pointer;border-left:2px solid transparent;color:var(--color-text-secondary);font-size:12px;transition:all .12s}
+.ni:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.ni.on{background:var(--color-background-info);color:#0C447C;border-left-color:#378ADD;font-weight:500}
+.ni i{font-size:15px;width:15px}
+.ng{padding:8px 14px 2px;font-size:10px;font-weight:500;color:var(--color-text-tertiary);letter-spacing:.06em;text-transform:uppercase}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.topbar{padding:10px 18px;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary);display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.pt{font-size:14px;font-weight:500}
+.topbar-r{display:flex;gap:6px;align-items:center}
+.content{flex:1;overflow-y:auto;padding:16px 18px}
+.sec{display:none}.sec.on{display:block}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:14px}
+.m{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px}
+.ml{font-size:10px;color:var(--color-text-secondary);margin-bottom:3px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+.mv{font-size:18px;font-weight:500}
+.ms{font-size:10px;color:var(--color-text-secondary);margin-top:2px}
+.up{color:#27500A}.dn{color:#791F1F}.wa{color:#633806}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px;margin-bottom:12px}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.ct{font-size:13px;font-weight:500}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:12px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:12px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;padding:7px 9px;border-bottom:0.5px solid var(--color-border-tertiary);font-size:10px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+td{padding:7px 9px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--color-background-secondary)}
+tfoot td{border-top:0.5px solid var(--color-border-secondary);font-weight:500;background:var(--color-background-secondary)}
+.fr{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:10px}
+label{display:block;font-size:10px;color:var(--color-text-secondary);margin-bottom:3px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+input,select,textarea{width:100%;padding:6px 9px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:12px;background:var(--color-background-primary);color:var(--color-text-primary)}
+.btn{padding:6px 12px;border-radius:var(--border-radius-md);font-size:12px;cursor:pointer;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.btn:hover{background:var(--color-background-secondary)}
+.bp{background:#378ADD;color:#fff;border-color:#378ADD}.bp:hover{background:#185FA5}
+.bs{padding:4px 9px;font-size:11px}
+.bd{color:#791F1F;border-color:#F09595}.bd:hover{background:var(--color-background-danger)}
+.bw{color:#633806;border-color:#FAC775}.bw:hover{background:var(--color-background-warning)}
+.bg{color:#27500A;border-color:#C0DD97}.bg:hover{background:var(--color-background-success)}
+.bdg{font-size:10px;padding:2px 7px;border-radius:var(--border-radius-md);font-weight:500;white-space:nowrap}
+.bs2{background:var(--color-background-success);color:var(--color-text-success)}
+.bw2{background:var(--color-background-warning);color:var(--color-text-warning)}
+.bd2{background:var(--color-background-danger);color:var(--color-text-danger)}
+.bi{background:var(--color-background-info);color:var(--color-text-info)}
+.bp2{background:#EEEDFE;color:#3C3489}
+.al{padding:9px 12px;border-radius:var(--border-radius-md);font-size:12px;margin-bottom:8px;display:flex;align-items:flex-start;gap:8px}
+.al-w{background:var(--color-background-warning);color:var(--color-text-warning);border:0.5px solid var(--color-border-warning)}
+.al-d{background:var(--color-background-danger);color:var(--color-text-danger);border:0.5px solid var(--color-border-danger)}
+.al-s{background:var(--color-background-success);color:var(--color-text-success);border:0.5px solid var(--color-border-success)}
+.al-i{background:var(--color-background-info);color:var(--color-text-info);border:0.5px solid var(--color-border-info)}
+.tabs{display:flex;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:12px}
+.tab{padding:7px 13px;cursor:pointer;font-size:12px;color:var(--color-text-secondary);border-bottom:2px solid transparent;margin-bottom:-0.5px}
+.tab.on{color:#378ADD;border-bottom-color:#378ADD;font-weight:500}
+.pr{display:flex;justify-content:space-between;padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:12px}
+.pr.hl{font-weight:500;border-bottom-color:var(--color-border-secondary)}
+.pr.tot{font-weight:500;font-size:13px;border-top:1px solid var(--color-border-primary);border-bottom:none;padding-top:8px;margin-top:4px}
+.pos{color:#27500A}.neg{color:#791F1F}
+.prog{height:4px;background:var(--color-background-secondary);border-radius:2px;margin-top:4px;overflow:hidden}
+.prog-f{height:100%;border-radius:2px;background:#378ADD}
+#toast{position:fixed;bottom:14px;right:14px;padding:8px 14px;border-radius:var(--border-radius-md);font-size:12px;display:none;z-index:999;align-items:center;gap:7px}
+</style>
+
+<div class="layout">
+<aside class="side">
+  <div class="brand">
+    <div class="brand-name"><i class="ti ti-plane" aria-hidden="true"></i> Andes Travel Co.</div>
+    <div class="brand-sub">ERP Turismo Receptivo · 2025</div>
+  </div>
+  <nav>
+    <div class="ng">Gerencia</div>
+    <div class="ni on" onclick="go('dash',this)"><i class="ti ti-dashboard" aria-hidden="true"></i> Dashboard</div>
+    <div class="ni" onclick="go('pnl',this)"><i class="ti ti-report-analytics" aria-hidden="true"></i> P&amp;L del mes</div>
+    <div class="ng">Operaciones</div>
+    <div class="ni" onclick="go('reservas',this)"><i class="ti ti-calendar-event" aria-hidden="true"></i> Reservas</div>
+    <div class="ni" onclick="go('tours',this)"><i class="ti ti-map-2" aria-hidden="true"></i> Tours y paquetes</div>
+    <div class="ni" onclick="go('egresos',this)"><i class="ti ti-cash" aria-hidden="true"></i> Egresos</div>
+    <div class="ng">Cartera</div>
+    <div class="ni" onclick="go('cxc',this)"><i class="ti ti-arrow-up-circle" aria-hidden="true"></i> Cobros (anticipo+saldo)</div>
+    <div class="ni" onclick="go('cxp',this)"><i class="ti ti-arrow-down-circle" aria-hidden="true"></i> Pagos proveedores</div>
+    <div class="ni" onclick="go('flujo',this)"><i class="ti ti-wave-sine" aria-hidden="true"></i> Flujo de caja</div>
+    <div class="ng">Reportes</div>
+    <div class="ni" onclick="go('rventas',this)"><i class="ti ti-chart-bar" aria-hidden="true"></i> Ventas por tour</div>
+    <div class="ni" onclick="go('rcapacidad',this)"><i class="ti ti-users" aria-hidden="true"></i> Ocupación</div>
+    <div class="ni" onclick="go('caja',this)"><i class="ti ti-coin" aria-hidden="true"></i> Cuadre caja</div>
+    <div class="ng">Maestros</div>
+    <div class="ni" onclick="go('mtours',this)"><i class="ti ti-map-pin" aria-hidden="true"></i> Catálogo tours</div>
+    <div class="ni" onclick="go('clientes',this)"><i class="ti ti-users" aria-hidden="true"></i> Clientes / grupos</div>
+    <div class="ni" onclick="go('proveedores',this)"><i class="ti ti-truck" aria-hidden="true"></i> Proveedores</div>
+  </nav>
+</aside>
+
+<div class="main">
+<div class="topbar">
+  <div style="display:flex;align-items:center;gap:10px">
+    <span class="pt" id="ptitle">Dashboard</span>
+    <span class="bdg bi" id="ptag">Junio 2025</span>
+  </div>
+  <div class="topbar-r">
+    <span style="font-size:11px;color:var(--color-text-secondary)" id="clock"></span>
+    <button class="btn bs bp" onclick="go('caja',document.querySelector('.ni[onclick*=caja]'))"><i class="ti ti-lock" aria-hidden="true"></i> Cierre caja</button>
+    <button class="btn bs" onclick="exportDB()" title="Exportar datos"><i class="ti ti-download" aria-hidden="true"></i> Exportar</button>
+    <label class="btn bs" title="Importar datos" style="cursor:pointer"><i class="ti ti-upload" aria-hidden="true"></i> Importar<input type="file" accept=".json" onchange="importDB(this)" style="display:none"></label>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- DASHBOARD -->
+<div id="s-dash" class="sec on">
+  <div class="metrics" id="dm"></div>
+  <div class="g2">
+    <div class="card">
+      <div class="ch"><span class="ct">Ingresos por semana — junio 2025</span></div>
+      <div style="position:relative;height:160px"><canvas id="cSem" role="img" aria-label="Ingresos semanales junio 2025">Ingresos semanales del mes.</canvas></div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="ct">Ingresos por tipo de servicio</span></div>
+      <div style="position:relative;height:140px"><canvas id="cTipo" role="img" aria-label="Ingresos por tipo de tour">Distribución por tipo.</canvas></div>
+      <div id="tipo-leg" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:11px;color:var(--color-text-secondary)"></div>
+    </div>
+  </div>
+  <div class="g3">
+    <div class="card"><div class="ch"><span class="ct">Reservas próximas 7 días</span></div><div id="d-prox"></div></div>
+    <div class="card"><div class="ch"><span class="ct">Alertas de cobro</span></div><div id="d-alerts"></div></div>
+    <div class="card"><div class="ch"><span class="ct">Top tours del mes</span></div><div id="d-top"></div></div>
+  </div>
+</div>
+
+<!-- P&L -->
+<div id="s-pnl" class="sec">
+  <div class="g2">
+    <div class="card">
+      <div class="ch"><span class="ct">Estado de resultados — junio 2025</span></div>
+      <div id="pnl-b"></div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="ct">Margen por tour</span></div>
+      <div style="position:relative;height:220px"><canvas id="cMg" role="img" aria-label="Margen neto por tour">Margen por tour.</canvas></div>
+    </div>
+  </div>
+</div>
+
+<!-- RESERVAS -->
+<div id="s-reservas" class="sec">
+  <div class="tabs">
+    <div class="tab on" onclick="stab(this,'rn')">Nueva reserva</div>
+    <div class="tab" onclick="stab(this,'rl');renderRL()">Historial</div>
+  </div>
+  <div id="rn">
+    <div class="g2">
+      <div class="card">
+        <div class="ch"><span class="ct">Datos del grupo / cliente</span></div>
+        <div class="fr">
+          <div><label>Cliente / Operador</label><select id="r-cli"></select></div>
+          <div><label>Tour / Paquete</label><select id="r-tour" onchange="selTour()"><option value="">— elegir —</option></select></div>
+          <div><label>Fecha del tour</label><input type="date" id="r-fecha"></div>
+          <div><label>Pax (personas)</label><input type="number" id="r-pax" value="2" min="1" oninput="calcR()"></div>
+          <div><label>Idioma guía</label><select id="r-idioma"><option>Español</option><option>Inglés</option><option>Portugués</option><option>Francés</option><option>Alemán</option></select></div>
+          <div><label># Reserva</label><input id="r-num" readonly style="background:var(--color-background-secondary)"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ch"><span class="ct">Condiciones de pago</span></div>
+        <div class="fr">
+          <div><label>Precio por pax</label><input type="number" id="r-ppax" oninput="calcR()"></div>
+          <div><label>Descuento %</label><input type="number" id="r-dsc" value="0" min="0" max="50" oninput="calcR()"></div>
+          <div><label>Anticipo %</label><input type="number" id="r-ant" value="30" min="0" max="100" oninput="calcR()"></div>
+          <div><label>Días para saldo</label><input type="number" id="r-dias" value="3" min="0" oninput="calcR()"></div>
+        </div>
+        <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px;font-size:12px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="color:var(--color-text-secondary)">Valor bruto</span><span id="rc-bruto">$0</span></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="color:var(--color-text-secondary)">Descuento</span><span id="rc-dsc">$0</span></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-weight:500"><span>Total reserva</span><span id="rc-tot">$0</span></div>
+          <div style="display:flex;justify-content:space-between;color:#0C447C;margin-bottom:2px"><span>Anticipo a recibir</span><span id="rc-ant">$0</span></div>
+          <div style="display:flex;justify-content:space-between;color:#633806"><span>Saldo en destino</span><span id="rc-sal">$0</span></div>
+        </div>
+        <div style="margin-top:10px;display:flex;justify-content:flex-end">
+          <button class="btn bp" onclick="saveRes()"><i class="ti ti-check" aria-hidden="true"></i> Confirmar reserva</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="rl" style="display:none">
+    <div class="card"><div class="ch"><span class="ct">Historial de reservas</span><span class="bdg bi" id="rl-tot"></span></div>
+    <div class="tw"><table>
+      <thead><tr><th>#</th><th>Fecha tour</th><th>Cliente</th><th>Tour</th><th>Pax</th><th>Total</th><th>Anticipo</th><th>Saldo</th><th>Estado cobro</th><th>Estado servicio</th></tr></thead>
+      <tbody id="rl-body"></tbody>
+    </table></div></div>
+  </div>
+</div>
+
+<!-- TOURS Y PAQUETES -->
+<div id="s-tours" class="sec">
+  <div class="card">
+    <div class="ch"><span class="ct">Catálogo operativo — capacidad y costos</span></div>
+    <div class="tw"><table>
+      <thead><tr><th>Código</th><th>Tour / Paquete</th><th>Tipo</th><th>Duración</th><th>Cap. máx.</th><th>Precio USD</th><th>Costo operativo</th><th>Margen</th><th>Reservas mes</th><th>Pax mes</th></tr></thead>
+      <tbody id="tour-op-body"></tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- EGRESOS -->
+<div id="s-egresos" class="sec">
+  <div class="tabs">
+    <div class="tab on" onclick="stab(this,'en')">Registrar</div>
+    <div class="tab" onclick="stab(this,'eh');renderEH()">Historial</div>
+  </div>
+  <div id="en">
+    <div class="card">
+      <div class="ch"><span class="ct">Nuevo egreso operativo</span></div>
+      <div class="fr">
+        <div><label>Proveedor</label><select id="eg-pv"><option value="">— elegir —</option></select></div>
+        <div><label>Categoría</label><select id="eg-cat">
+          <option>Guía turístico</option><option>Transporte</option><option>Alojamiento</option>
+          <option>Alimentación</option><option>Entradas / tickets</option><option>Seguro viajero</option>
+          <option>Gasto fijo oficina</option><option>Marketing</option><option>Otro</option>
+        </select></div>
+        <div><label>Reserva asociada</label><select id="eg-res"><option value="">— (gasto general) —</option></select></div>
+        <div><label>Monto (USD)</label><input type="number" id="eg-m" min="0" step="10" oninput="calcE()"></div>
+        <div><label>Forma pago</label><select id="eg-forma"><option>Contado</option><option>Crédito</option></select></div>
+        <div><label>Días crédito</label><input type="number" id="eg-dias" value="30" min="1"></div>
+        <div><label>Fecha</label><input type="date" id="eg-fecha"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
+        <span style="font-size:11px;color:var(--color-text-secondary)">Total: <strong id="eg-tv">$0</strong></span>
+        <button class="btn bp" onclick="saveEg()"><i class="ti ti-check" aria-hidden="true"></i> Registrar</button>
+      </div>
+    </div>
+  </div>
+  <div id="eh" style="display:none">
+    <div class="card"><div class="ch"><span class="ct">Historial de egresos</span><span class="bdg bd2" id="eh-tot"></span></div>
+    <div class="tw"><table>
+      <thead><tr><th>Fecha</th><th>Proveedor</th><th>Categoría</th><th>Reserva</th><th>Forma</th><th>Monto</th></tr></thead>
+      <tbody id="eh-body"></tbody>
+      <tfoot><tr><td colspan="5">Total egresos</td><td id="eh-stot"></td></tr></tfoot>
+    </table></div></div>
+  </div>
+</div>
+
+<!-- CxC -->
+<div id="s-cxc" class="sec">
+  <div class="metrics" id="cxc-m"></div>
+  <div id="cxc-al" style="margin-bottom:10px"></div>
+  <div class="card"><div class="ch"><span class="ct">Cartera de cobros — anticipo + saldo</span></div>
+    <div class="tw"><table>
+      <thead><tr><th>#</th><th>Cliente</th><th>Tour</th><th>Fecha tour</th><th>Total</th><th>Anticipo</th><th>Ant. cobrado</th><th>Saldo pdte.</th><th>Vence saldo</th><th>Estado</th><th>Acción</th></tr></thead>
+      <tbody id="cxc-body"></tbody>
+      <tfoot><tr><td colspan="7">Saldo pendiente total</td><td id="cxc-tot"></td><td colspan="3"></td></tr></tfoot>
+    </table></div>
+  </div>
+  <div class="card" id="cxc-form" style="display:none">
+    <div class="ch"><span class="ct">Registrar cobro</span><button class="btn bs" onclick="$('cxc-form').style.display='none'"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+    <div class="fr">
+      <div><label>Reserva</label><input id="ab-f" readonly></div>
+      <div><label>Tipo cobro</label><select id="ab-tipo"><option>Anticipo</option><option>Saldo</option><option>Abono parcial</option></select></div>
+      <div><label>Monto</label><input type="number" id="ab-m" min="1" step="10"></div>
+      <div><label>Fecha</label><input type="date" id="ab-d"></div>
+      <div><label>Medio de pago</label><select id="ab-medio"><option>Transferencia</option><option>Efectivo</option><option>Tarjeta</option><option>PayPal</option></select></div>
+    </div>
+    <button class="btn bp" onclick="doCobro()"><i class="ti ti-check" aria-hidden="true"></i> Aplicar cobro</button>
+  </div>
+</div>
+
+<!-- CxP -->
+<div id="s-cxp" class="sec">
+  <div class="metrics" id="cxp-m"></div>
+  <div class="card"><div class="ch"><span class="ct">Pagos a proveedores operativos</span></div>
+    <div class="tw"><table>
+      <thead><tr><th>Ref.</th><th>Proveedor</th><th>Categoría</th><th>Fecha</th><th>Vencimiento</th><th>Valor</th><th>Pagado</th><th>Saldo</th><th>Estado</th><th>Acción</th></tr></thead>
+      <tbody id="cxp-body"></tbody>
+      <tfoot><tr><td colspan="7">Saldo pendiente</td><td id="cxp-tot"></td><td colspan="2"></td></tr></tfoot>
+    </table></div>
+  </div>
+  <div class="card" id="cxp-form" style="display:none">
+    <div class="ch"><span class="ct">Registrar pago</span><button class="btn bs" onclick="$('cxp-form').style.display='none'"><i class="ti ti-x" aria-hidden="true"></i></button></div>
+    <div class="fr">
+      <div><label>Referencia</label><input id="pg-f" readonly></div>
+      <div><label>Saldo</label><input id="pg-s" readonly></div>
+      <div><label>Monto pago</label><input type="number" id="pg-m" min="1" step="10"></div>
+      <div><label>Fecha</label><input type="date" id="pg-d"></div>
+    </div>
+    <button class="btn bp" onclick="doPago()"><i class="ti ti-check" aria-hidden="true"></i> Aplicar pago</button>
+  </div>
+</div>
+
+<!-- FLUJO DE CAJA -->
+<div id="s-flujo" class="sec">
+  <div class="g2">
+    <div class="card">
+      <div class="ch"><span class="ct">Proyección flujo — próximos 30 días</span></div>
+      <div style="position:relative;height:200px"><canvas id="cFl" role="img" aria-label="Proyección flujo de caja">Proyección cobros vs pagos.</canvas></div>
+    </div>
+    <div class="card"><div class="ch"><span class="ct">Posición financiera</span></div><div id="fl-res"></div></div>
+  </div>
+  <div class="g2">
+    <div class="card"><div class="ch"><span class="ct">Cobros pendientes (por fecha)</span></div>
+      <div class="tw"><table><thead><tr><th>#</th><th>Cliente</th><th>Tour</th><th>Tipo</th><th>Vence</th><th>Saldo</th></tr></thead><tbody id="fl-cxc"></tbody></table></div>
+    </div>
+    <div class="card"><div class="ch"><span class="ct">Pagos pendientes (por fecha)</span></div>
+      <div class="tw"><table><thead><tr><th>Ref.</th><th>Proveedor</th><th>Vence</th><th>Saldo</th></tr></thead><tbody id="fl-cxp"></tbody></table></div>
+    </div>
+  </div>
+</div>
+
+<!-- REPORTE VENTAS POR TOUR -->
+<div id="s-rventas" class="sec">
+  <div class="metrics" id="rv-m"></div>
+  <div class="g2">
+    <div class="card"><div class="ch"><span class="ct">Ingresos por tour</span></div>
+      <div style="position:relative;height:180px"><canvas id="cRt" role="img" aria-label="Ingresos por tour">Ingresos por tour.</canvas></div>
+    </div>
+    <div class="card"><div class="ch"><span class="ct">Ingresos por idioma guía</span></div>
+      <div style="position:relative;height:180px"><canvas id="cRi" role="img" aria-label="Ingresos por idioma de guía">Ingresos por idioma.</canvas></div>
+    </div>
+  </div>
+  <div class="card"><div class="ch"><span class="ct">Análisis de rentabilidad por tour</span></div>
+    <div class="tw"><table>
+      <thead><tr><th>Tour</th><th>Reservas</th><th>Pax</th><th>Ing. brutos</th><th>Costo operat.</th><th>Utilidad</th><th>Margen</th><th>Ing/Pax</th></tr></thead>
+      <tbody id="rv-body"></tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- OCUPACIÓN -->
+<div id="s-rcapacidad" class="sec">
+  <div class="metrics" id="oc-m"></div>
+  <div class="card"><div class="ch"><span class="ct">Ocupación por tour — junio 2025</span></div>
+    <div style="position:relative;height:200px"><canvas id="cOc" role="img" aria-label="Ocupación por tour">Ocupación por tour.</canvas></div>
+  </div>
+  <div class="card"><div class="ch"><span class="ct">Detalle de ocupación</span></div>
+    <div class="tw"><table>
+      <thead><tr><th>Tour</th><th>Cap. máx. (mes)</th><th>Pax vendidos</th><th>% ocupación</th><th>Ingresos</th><th>Ingreso potencial</th><th>% capturado</th></tr></thead>
+      <tbody id="oc-body"></tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- CUADRE CAJA -->
+<div id="s-caja" class="sec">
+  <div class="metrics" id="cj-m"></div>
+  <div class="g2">
+    <div class="card"><div class="ch"><span class="ct">Cuadre de caja</span></div><div id="cj-b"></div></div>
+    <div class="card"><div class="ch"><span class="ct">Evolución saldo</span></div>
+      <div style="position:relative;height:180px"><canvas id="cCj" role="img" aria-label="Evolución saldo de caja">Evolución caja.</canvas></div>
+    </div>
+  </div>
+</div>
+
+<!-- CATÁLOGO TOURS -->
+<div id="s-mtours" class="sec">
+  <div class="card"><div class="ch"><span class="ct">Tours y paquetes</span>
+    <button class="btn bp bs" onclick="tgl('add-tour')"><i class="ti ti-plus" aria-hidden="true"></i> Nuevo</button>
+  </div>
+  <div id="add-tour" style="display:none;margin-bottom:10px">
+    <div class="fr">
+      <div><label>Código</label><input id="nt-cod"></div>
+      <div><label>Nombre</label><input id="nt-nom"></div>
+      <div><label>Tipo</label><select id="nt-tipo"><option>Tour día</option><option>Paquete multi-día</option><option>Excursión</option><option>City tour</option></select></div>
+      <div><label>Duración</label><input id="nt-dur" placeholder="1 día / 3D-2N"></div>
+      <div><label>Cap. máx. pax</label><input type="number" id="nt-cap" value="15" min="1"></div>
+      <div><label>Precio USD/pax</label><input type="number" id="nt-pv" step="10"></div>
+      <div><label>Costo operativo/pax</label><input type="number" id="nt-co" step="5"></div>
+      <div><label>Destino</label><input id="nt-dest" placeholder="Machu Picchu, Cusco..."></div>
+    </div>
+    <button class="btn bp" onclick="addTour()"><i class="ti ti-check" aria-hidden="true"></i> Guardar</button>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Código</th><th>Nombre</th><th>Tipo</th><th>Destino</th><th>Duración</th><th>Cap.</th><th>Precio</th><th>Costo/pax</th><th>Margen</th></tr></thead>
+    <tbody id="mt-body"></tbody>
+  </table></div></div>
+</div>
+
+<!-- CLIENTES -->
+<div id="s-clientes" class="sec">
+  <div class="card"><div class="ch"><span class="ct">Clientes y operadores</span>
+    <button class="btn bp bs" onclick="tgl('add-cli')"><i class="ti ti-plus" aria-hidden="true"></i> Nuevo</button>
+  </div>
+  <div id="add-cli" style="display:none;margin-bottom:10px">
+    <div class="fr">
+      <div><label>Nombre</label><input id="nc-n"></div>
+      <div><label>País origen</label><input id="nc-p" placeholder="Colombia, USA..."></div>
+      <div><label>Tipo</label><select id="nc-tp"><option>Viajero directo</option><option>Agencia mayorista</option><option>Operadora</option><option>Corporativo</option></select></div>
+      <div><label>Email</label><input id="nc-e" type="email"></div>
+      <div><label>WhatsApp</label><input id="nc-w" placeholder="+57..."></div>
+      <div><label>Idioma</label><select id="nc-i"><option>Español</option><option>Inglés</option><option>Portugués</option><option>Francés</option></select></div>
+    </div>
+    <button class="btn bp" onclick="addCli()"><i class="ti ti-check" aria-hidden="true"></i> Guardar</button>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>ID</th><th>Nombre</th><th>País</th><th>Tipo</th><th>Idioma</th><th>Reservas</th><th>Pax total</th></tr></thead>
+    <tbody id="cli-body"></tbody>
+  </table></div></div>
+</div>
+
+<!-- PROVEEDORES -->
+<div id="s-proveedores" class="sec">
+  <div class="card"><div class="ch"><span class="ct">Proveedores operativos</span>
+    <button class="btn bp bs" onclick="tgl('add-pv')"><i class="ti ti-plus" aria-hidden="true"></i> Nuevo</button>
+  </div>
+  <div id="add-pv" style="display:none;margin-bottom:10px">
+    <div class="fr">
+      <div><label>Nombre</label><input id="npv-n"></div>
+      <div><label>Tipo</label><select id="npv-t"><option>Guía turístico</option><option>Transporte</option><option>Hotel / alojamiento</option><option>Restaurante</option><option>Parque / atracción</option><option>Seguro</option></select></div>
+      <div><label>Contacto</label><input id="npv-c"></div>
+      <div><label>Tarifa referencia</label><input id="npv-tr" placeholder="USD/día o USD/servicio"></div>
+    </div>
+    <button class="btn bp" onclick="addPv()"><i class="ti ti-check" aria-hidden="true"></i> Guardar</button>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>ID</th><th>Nombre</th><th>Tipo</th><th>Contacto</th><th>Tarifa ref.</th><th>Pagos registrados</th></tr></thead>
+    <tbody id="pv-body"></tbody>
+  </table></div></div>
+</div>
+
+</div></div></div>
+<div id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// ══════════════════════════════════════════════════
+// DATOS MAESTROS — ANDES TRAVEL CO.
+// ══════════════════════════════════════════════════
+const DB = {
+  nextRes: 1009,
+  cajaIni: 3200,
+  clientes: [
+    {id:1,nombre:'Sarah & Mike Johnson',pais:'Estados Unidos',tipo:'Viajero directo',email:'sarah.j@email.com',wa:'+1-555-0101',idioma:'Inglés',reservas:0,pax:0},
+    {id:2,nombre:'Wanderlust Tours Europe',pais:'Alemania',tipo:'Agencia mayorista',email:'bookings@wanderlust.de',wa:'+49-30-555-0200',idioma:'Alemán',reservas:0,pax:0},
+    {id:3,nombre:'Familia Rodríguez',pais:'Colombia',tipo:'Viajero directo',email:'fam.rodriguez@email.co',wa:'+57-310-5550303',idioma:'Español',reservas:0,pax:0},
+    {id:4,nombre:'Adventure Brasil Ltda.',pais:'Brasil',tipo:'Operadora',email:'ops@adventurebr.com.br',wa:'+55-11-5550404',idioma:'Portugués',reservas:0,pax:0},
+    {id:5,nombre:'Corporate Viajes SAC',pais:'Perú',tipo:'Corporativo',email:'viajes@corpvsa.pe',wa:'+51-1-5550505',idioma:'Español',reservas:0,pax:0},
+    {id:6,nombre:'The Chen Family',pais:'Canadá',tipo:'Viajero directo',email:'chen.family@email.ca',wa:'+1-604-5550606',idioma:'Inglés',reservas:0,pax:0}
+  ],
+  proveedores: [
+    {id:1,nombre:'Carlos Mendoza',tipo:'Guía turístico',contacto:'+51-984-111222',tarifa:'USD 80/día',pagos:0},
+    {id:2,nombre:'Ana Gutiérrez',tipo:'Guía turístico',contacto:'+51-984-333444',tarifa:'USD 80/día',pagos:0},
+    {id:3,nombre:'Trans Andina S.R.L.',tipo:'Transporte',contacto:'+51-84-222333',tarifa:'USD 120/servicio',pagos:0},
+    {id:4,nombre:'Hotel Tierra Viva',tipo:'Hotel / alojamiento',contacto:'+51-84-444555',tarifa:'USD 65/noche',pagos:0},
+    {id:5,nombre:'Restaurante Wayra',tipo:'Restaurante',contacto:'+51-84-666777',tarifa:'USD 18/pax',pagos:0},
+    {id:6,nombre:'Ministerio Cultura Perú',tipo:'Parque / atracción',contacto:'taquilla@cultura.gob.pe',tarifa:'USD 45/pax (Machu Picchu)',pagos:0}
+  ],
+  tours: [
+    {cod:'MP-01',nom:'Machu Picchu Full Day',tipo:'Tour día',dur:'1 día',cap:16,pv:180,co:92,dest:'Machu Picchu',res:0,paxMes:0},
+    {cod:'CV-01',nom:'City Tour Cusco',tipo:'City tour',dur:'4 horas',cap:20,pv:45,co:18,dest:'Cusco',res:0,paxMes:0},
+    {cod:'VH-01',nom:'Valle Sagrado + Ollantaytambo',tipo:'Tour día',dur:'1 día',cap:18,pv:95,co:48,dest:'Valle Sagrado',res:0,paxMes:0},
+    {cod:'PKG-01',nom:'Paquete Cusco 4D-3N',tipo:'Paquete multi-día',dur:'4 días / 3 noches',cap:12,pv:520,co:290,dest:'Cusco + Valle + MP',res:0,paxMes:0},
+    {cod:'PKG-02',nom:'Paquete Aventura 7D',tipo:'Paquete multi-día',dur:'7 días / 6 noches',cap:10,pv:980,co:560,dest:'Cusco + Puno + Arequipa',res:0,paxMes:0},
+    {cod:'LC-01',nom:'Lago Titicaca Excursión',tipo:'Excursión',dur:'2 días / 1 noche',cap:14,pv:145,co:78,dest:'Puno / Titicaca',res:0,paxMes:0}
+  ],
+  reservas: [],
+  egresos: [],
+  cxc: [],
+  cxp: [],
+  actCxc: null,
+  actCxp: null
+};
+
+// ══════════════════════════════════════════════════
+// DATOS HISTÓRICOS JUNIO 2025
+// ══════════════════════════════════════════════════
+function seed(){
+  const resSeed = [
+    {id:'RES-1001',fecha:'2025-06-02',cli:'Sarah & Mike Johnson',tour:'MP-01',pax:2,dsc:0,ant:30,dias:1,idioma:'Inglés'},
+    {id:'RES-1002',fecha:'2025-06-04',cli:'Wanderlust Tours Europe',tour:'PKG-01',pax:6,dsc:10,ant:50,dias:5,idioma:'Alemán'},
+    {id:'RES-1003',fecha:'2025-06-05',cli:'Familia Rodríguez',tour:'CV-01',pax:4,dsc:0,ant:50,dias:3,idioma:'Español'},
+    {id:'RES-1004',fecha:'2025-06-07',cli:'Adventure Brasil Ltda.',tour:'PKG-02',pax:4,dsc:5,ant:40,dias:7,idioma:'Portugués'},
+    {id:'RES-1005',fecha:'2025-06-10',cli:'The Chen Family',tour:'VH-01',pax:3,dsc:0,ant:30,dias:2,idioma:'Inglés'},
+    {id:'RES-1006',fecha:'2025-06-12',cli:'Corporate Viajes SAC',tour:'PKG-01',pax:8,dsc:12,ant:50,dias:3,idioma:'Español'},
+    {id:'RES-1007',fecha:'2025-06-14',cli:'Sarah & Mike Johnson',tour:'LC-01',pax:2,dsc:0,ant:30,dias:2,idioma:'Inglés'},
+    {id:'RES-1008',fecha:'2025-06-17',cli:'Wanderlust Tours Europe',tour:'MP-01',pax:10,dsc:15,ant:50,dias:7,idioma:'Alemán'}
+  ];
+
+  const egSeed = [
+    {fecha:'2025-06-01',pv:'Trans Andina S.R.L.',cat:'Transporte',res:'RES-1001',forma:'Contado',m:240,dias:0},
+    {fecha:'2025-06-01',pv:'Carlos Mendoza',cat:'Guía turístico',res:'RES-1001',forma:'Contado',m:80,dias:0},
+    {fecha:'2025-06-03',pv:'Ministerio Cultura Perú',cat:'Parque / atracción',res:'RES-1001',forma:'Contado',m:90,dias:0},
+    {fecha:'2025-06-04',pv:'Hotel Tierra Viva',cat:'Hotel / alojamiento',res:'RES-1002',forma:'Crédito',m:1170,dias:30},
+    {fecha:'2025-06-04',pv:'Ana Gutiérrez',cat:'Guía turístico',res:'RES-1002',forma:'Contado',m:320,dias:0},
+    {fecha:'2025-06-05',pv:'Restaurante Wayra',cat:'Alimentación',res:'RES-1003',forma:'Contado',m:72,dias:0},
+    {fecha:'2025-06-06',pv:'Trans Andina S.R.L.',cat:'Transporte',res:'RES-1003',forma:'Contado',m:120,dias:0},
+    {fecha:'2025-06-07',pv:'Hotel Tierra Viva',cat:'Hotel / alojamiento',res:'RES-1004',forma:'Crédito',m:1680,dias:30},
+    {fecha:'2025-06-01',pv:'',cat:'Gasto fijo oficina',res:'',forma:'Contado',m:800,dias:0},
+    {fecha:'2025-06-01',pv:'',cat:'Marketing',res:'',forma:'Contado',m:350,dias:0}
+  ];
+
+  resSeed.forEach(r=>{
+    const t=DB.tours.find(x=>x.cod===r.tour);
+    const bruto=r.pax*t.pv;const tot=bruto*(1-r.dsc/100);
+    const antM=Math.round(tot*(r.ant/100));const sal=tot-antM;
+    const vencSal=addD(r.fecha,r.dias);
+    const rv={id:r.id,fecha:r.fecha,cli:r.cli,tourCod:r.tour,tourNom:t.nom,pax:r.pax,dsc:r.dsc,bruto,total:tot,antPct:r.ant,antValor:antM,antCobrado:0,sal,salCobrado:0,vencSal,idioma:r.idioma,estado:'Confirmada'};
+    DB.reservas.push(rv);
+    // CxC: anticipo
+    DB.cxc.push({id:r.id+'-ANT',res:r.id,cli:r.cli,tour:t.nom,fechaTour:r.fecha,tipo:'Anticipo',valor:antM,cobrado:0,saldo:antM,venc:r.fecha,resObj:rv});
+    // CxC: saldo
+    DB.cxc.push({id:r.id+'-SAL',res:r.id,cli:r.cli,tour:t.nom,fechaTour:r.fecha,tipo:'Saldo',valor:sal,cobrado:0,saldo:sal,venc:vencSal,resObj:rv});
+    t.res++;t.paxMes+=r.pax;
+    const cl=DB.clientes.find(x=>x.nombre===r.cli);if(cl){cl.reservas++;cl.pax+=r.pax;}
+  });
+
+  // Cobros ya realizados (anticipos de reservas 1001-1005)
+  ['RES-1001-ANT','RES-1002-ANT','RES-1003-ANT','RES-1004-ANT','RES-1005-ANT'].forEach(cid=>{
+    const c=DB.cxc.find(x=>x.id===cid);
+    if(c){c.cobrado=c.valor;c.saldo=0;}
+  });
+  // Saldo cobrado RES-1003 (grupo pequeño, pagó completo)
+  const s3=DB.cxc.find(x=>x.id==='RES-1003-SAL');if(s3){s3.cobrado=s3.valor;s3.saldo=0;}
+
+  let cnt=1;
+  egSeed.forEach(e=>{
+    const id='EG-'+String(cnt++).padStart(3,'0');
+    DB.egresos.push({id,fecha:e.fecha,pv:e.pv||'—',cat:e.cat,res:e.res||'—',forma:e.forma,monto:e.m,total:e.m});
+    const pv=DB.proveedores.find(x=>x.nombre===e.pv);if(pv)pv.pagos+=e.m;
+    if(e.forma==='Crédito')DB.cxp.push({id,fecha:e.fecha,pv:e.pv,cat:e.cat,valor:e.m,abonado:0,saldo:e.m,venc:addD(e.fecha,e.dias)});
+  });
+}
+
+// ══════════════════════════════════════════════════
+// UTILIDADES
+// ══════════════════════════════════════════════════
+const $ = id=>document.getElementById(id);
+const fmt = v=>'USD '+Math.round(v).toLocaleString('en-US');
+const fmtP = v=>(+v).toFixed(1)+'%';
+const today = ()=>new Date().toISOString().split('T')[0];
+function addD(d,n){const dt=new Date(d+'T12:00:00');dt.setDate(dt.getDate()+n);return dt.toISOString().split('T')[0];}
+function diasV(v){return Math.ceil((new Date(v+'T12:00:00')-new Date())/(86400000));}
+function estad(c){
+  const d=diasV(c.venc);
+  if(c.saldo<=0)return{txt:'Cobrado',cls:'bs2'};
+  if(d<0)return{txt:`Vencido ${Math.abs(d)}d`,cls:'bd2'};
+  if(d<=5)return{txt:`Vence ${d}d`,cls:'bw2'};
+  return{txt:`Vigente ${d}d`,cls:'bi'};
+}
+function estadP(c){
+  const d=diasV(c.venc);
+  if(c.saldo<=0)return{txt:'Pagado',cls:'bs2'};
+  if(d<0)return{txt:`Vencido ${Math.abs(d)}d`,cls:'bd2'};
+  if(d<=5)return{txt:`Vence ${d}d`,cls:'bw2'};
+  return{txt:`Vigente ${d}d`,cls:'bi'};
+}
+function toast(msg,ok=true){
+  const t=$('toast');
+  t.innerHTML=`<i class="ti ti-${ok?'check':'alert-triangle'}" aria-hidden="true"></i> ${msg}`;
+  t.style.cssText=`display:flex;background:${ok?'#0C447C':'#791F1F'};color:#fff;padding:8px 14px;border-radius:8px;font-size:12px;gap:6px;align-items:center;position:fixed;bottom:14px;right:14px;z-index:999`;
+  setTimeout(()=>t.style.display='none',2800);
+}
+function tgl(id){const e=$(id);e.style.display=e.style.display==='none'?'block':'none';}
+
+// ══════════════════════════════════════════════════
+// NAVEGACIÓN
+// ══════════════════════════════════════════════════
+const TITLES={dash:'Dashboard',pnl:'P&L del mes',reservas:'Reservas',tours:'Tours y paquetes (operativo)',
+  egresos:'Egresos operativos',cxc:'Cobros — anticipo + saldo',cxp:'Pagos a proveedores',flujo:'Flujo de caja',
+  rventas:'Reporte ventas por tour',rcapacidad:'Ocupación y capacidad',caja:'Cuadre de caja',
+  mtours:'Catálogo de tours',clientes:'Clientes y operadores',proveedores:'Proveedores operativos'};
+let CH={};
+
+function go(id,el){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('on'));
+  $('s-'+id).classList.add('on');if(el)el.classList.add('on');
+  $('ptitle').textContent=TITLES[id]||id;
+  const R={dash:rDash,pnl:rPnl,reservas:rRes,tours:rTours,egresos:rEgresos,
+    cxc:rCxc,cxp:rCxp,flujo:rFlujo,rventas:rRv,rcapacidad:rOc,caja:rCaja,
+    mtours:rMt,clientes:rCli,proveedores:rPv};
+  if(R[id])R[id]();
+}
+function stab(el,tid){
+  el.closest('.tabs').querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+  el.closest('.sec').querySelectorAll('.tabs~*[id]').forEach(p=>p.style.display='none');
+  const t=$(tid);if(t)t.style.display='block';
+}
+
+// ══════════════════════════════════════════════════
+// DASHBOARD
+// ══════════════════════════════════════════════════
+function rDash(){
+  let tIng=0,tPax=0;
+  DB.reservas.forEach(r=>{tIng+=r.total;tPax+=r.pax;});
+  let tEg=0;DB.egresos.forEach(e=>tEg+=e.monto);
+  let cobPend=0;DB.cxc.forEach(c=>cobPend+=c.saldo);
+  let pagPend=0;DB.cxp.forEach(c=>pagPend+=c.saldo);
+  const mg=tIng>0?(tIng-tEg)/tIng*100:0;
+
+  $('dm').innerHTML=`
+    <div class="m"><div class="ml">Ingresos reservas</div><div class="mv">${fmt(tIng)}</div><div class="ms">${DB.reservas.length} reservas</div></div>
+    <div class="m"><div class="ml">Pax atendidos</div><div class="mv">${tPax}</div><div class="ms up">viajeros confirmados</div></div>
+    <div class="m"><div class="ml">Egresos operativos</div><div class="mv">${fmt(tEg)}</div><div class="ms dn">${DB.egresos.length} registros</div></div>
+    <div class="m"><div class="ml">Margen estimado</div><div class="mv">${fmtP(mg)}</div><div class="ms ${mg>30?'up':mg>15?'wa':'dn'}">sobre ingresos</div></div>
+    <div class="m"><div class="ml">Por cobrar</div><div class="mv">${fmt(cobPend)}</div><div class="ms wa">${DB.cxc.filter(c=>c.saldo>0).length} pendientes</div></div>
+    <div class="m"><div class="ml">Por pagar</div><div class="mv">${fmt(pagPend)}</div><div class="ms wa">${DB.cxp.filter(c=>c.saldo>0).length} obligaciones</div></div>
+  `;
+
+  // ingresos por semana
+  const sem={S1:0,S2:0,S3:0,S4:0};
+  DB.reservas.forEach(r=>{
+    const d=parseInt(r.fecha.split('-')[2]);
+    if(d<=7)sem.S1+=r.total;else if(d<=14)sem.S2+=r.total;else if(d<=21)sem.S3+=r.total;else sem.S4+=r.total;
+  });
+  if(CH.sem)CH.sem.destroy();
+  CH.sem=new Chart($('cSem'),{type:'bar',
+    data:{labels:['Sem 1','Sem 2','Sem 3','Sem 4'],datasets:[{label:'Ingresos',data:Object.values(sem).map(v=>Math.round(v)),backgroundColor:'#378ADD',borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>'$'+v}},x:{grid:{display:false}}}}});
+
+  // Pie por tipo de tour
+  const byTipo={};
+  DB.reservas.forEach(r=>{const t=DB.tours.find(x=>x.cod===r.tourCod);if(t)byTipo[t.tipo]=(byTipo[t.tipo]||0)+r.total;});
+  const tk=Object.keys(byTipo);const cols=['#378ADD','#639922','#EF9F27','#7F77DD','#D85A30'];
+  if(CH.tipo)CH.tipo.destroy();
+  CH.tipo=new Chart($('cTipo'),{type:'doughnut',
+    data:{labels:tk,datasets:[{data:tk.map(k=>Math.round(byTipo[k])),backgroundColor:cols,borderWidth:1.5}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}}});
+  const tot=tk.reduce((a,k)=>a+byTipo[k],0);
+  $('tipo-leg').innerHTML=tk.map((k,i)=>`<span style="display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:2px;background:${cols[i]}"></span>${k} ${fmtP(tot?byTipo[k]/tot*100:0)}</span>`).join('');
+
+  // Próximas reservas 7 días
+  const hoy=new Date(),lim=new Date();lim.setDate(lim.getDate()+7);
+  const prox=DB.reservas.filter(r=>{const d=new Date(r.fecha+'T12:00:00');return d>=hoy&&d<=lim;}).sort((a,b)=>a.fecha.localeCompare(b.fecha));
+  $('d-prox').innerHTML=prox.length?prox.map(r=>`<div style="padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:12px"><div style="display:flex;justify-content:space-between"><span><strong>${r.id}</strong> · ${r.tourNom}</span><span class="bdg bi">${r.fecha.slice(5)}</span></div><div style="color:var(--color-text-secondary);margin-top:2px">${r.cli} · ${r.pax} pax</div></div>`).join(''):'<div class="al al-s"><i class="ti ti-check" aria-hidden="true"></i> Sin tours esta semana</div>';
+
+  // Alertas
+  let al='';
+  DB.cxc.forEach(c=>{const e=estad(c);if(e.cls==='bd2')al+=`<div class="al al-d"><i class="ti ti-alert-triangle" aria-hidden="true"></i><span>${c.id}: ${c.cli} — ${c.tipo} — ${fmt(c.saldo)} — ${e.txt}</span></div>`;});
+  DB.cxc.forEach(c=>{const e=estad(c);if(e.cls==='bw2')al+=`<div class="al al-w"><i class="ti ti-bell" aria-hidden="true"></i><span>${c.id}: ${c.cli} — ${c.tipo} — ${fmt(c.saldo)} — ${e.txt}</span></div>`;});
+  if(!al)al='<div class="al al-s"><i class="ti ti-check" aria-hidden="true"></i> Sin alertas críticas</div>';
+  $('d-alerts').innerHTML=al;
+
+  // Top tours
+  const byT={};DB.reservas.forEach(r=>byT[r.tourNom]=(byT[r.tourNom]||0)+r.total);
+  const top=Object.entries(byT).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  $('d-top').innerHTML=top.map(([k,v],i)=>`<div style="padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary)"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>${i+1}. ${k.split(' ').slice(0,3).join(' ')}</span><span style="font-weight:500">${fmt(v)}</span></div><div class="prog"><div class="prog-f" style="width:${fmtP(tot?v/tot*100:0)}"></div></div></div>`).join('');
+}
+
+// ══════════════════════════════════════════════════
+// P&L
+// ══════════════════════════════════════════════════
+function rPnl(){
+  let ing=0;DB.reservas.forEach(r=>ing+=r.total);
+  const egOp=DB.egresos.filter(e=>e.res&&e.res!=='—').reduce((a,e)=>a+e.monto,0);
+  const egFijo=DB.egresos.filter(e=>!e.res||e.res==='—').reduce((a,e)=>a+e.monto,0);
+  const ugB=ing-egOp;const ebitda=ugB-egFijo;
+  const mgB=ing?ugB/ing*100:0;const mgN=ing?ebitda/ing*100:0;
+  $('pnl-b').innerHTML=`
+    <div class="pr hl"><span>Ingresos por reservas</span><span class="pos">${fmt(ing)}</span></div>
+    <div class="pr"><span style="padding-left:12px;color:var(--color-text-secondary)">— Costos operativos directos</span><span class="neg">(${fmt(egOp)})</span></div>
+    <div class="pr tot"><span>Utilidad bruta</span><span class="${ugB>=0?'pos':'neg'}">${fmt(ugB)} <span style="font-size:10px">(${fmtP(mgB)})</span></span></div>
+    <div class="pr"><span style="padding-left:12px;color:var(--color-text-secondary)">— Gastos fijos y marketing</span><span class="neg">(${fmt(egFijo)})</span></div>
+    <div class="pr tot"><span>EBITDA operacional</span><span class="${ebitda>=0?'pos':'neg'}">${fmt(ebitda)} <span style="font-size:10px">(${fmtP(mgN)})</span></span></div>
+    <div style="margin-top:10px;font-size:11px;color:var(--color-text-secondary)">
+      <div class="pr"><span>Reservas en crédito (pendiente cobro)</span><span>${fmt(DB.cxc.reduce((a,c)=>a+c.saldo,0))}</span></div>
+      <div class="pr"><span>Compromisos con proveedores (por pagar)</span><span>${fmt(DB.cxp.reduce((a,c)=>a+c.saldo,0))}</span></div>
+    </div>
+  `;
+  const tours=DB.tours.filter(t=>t.res>0);
+  if(CH.mg)CH.mg.destroy();
+  CH.mg=new Chart($('cMg'),{type:'bar',
+    data:{labels:tours.map(t=>t.nom.split(' ').slice(0,2).join(' ')),
+      datasets:[{label:'Margen %',data:tours.map(t=>+(t.pv>0?(t.pv-t.co)/t.pv*100:0).toFixed(1)),backgroundColor:tours.map(t=>(t.pv-t.co)/t.pv>0.35?'#639922':(t.pv-t.co)/t.pv>0.2?'#EF9F27':'#E24B4A'),borderRadius:3}]},
+    options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{ticks:{callback:v=>v+'%'},max:70},y:{ticks:{font:{size:10}}}}}});
+}
+
+// ══════════════════════════════════════════════════
+// RESERVAS
+// ══════════════════════════════════════════════════
+function rRes(){
+  const cs=$('r-cli');cs.innerHTML='<option value="">— elegir —</option>';
+  DB.clientes.forEach(c=>cs.innerHTML+=`<option>${c.nombre}</option>`);
+  const ts=$('r-tour');ts.innerHTML='<option value="">— elegir —</option>';
+  DB.tours.forEach(t=>ts.innerHTML+=`<option value="${t.cod}">${t.nom} (cap:${t.cap} · USD ${t.pv}/pax)</option>`);
+  $('r-fecha').value=today();
+  $('r-num').value='RES-'+DB.nextRes;
+}
+function selTour(){
+  const t=DB.tours.find(x=>x.cod===$('r-tour').value);
+  if(t){$('r-ppax').value=t.pv;calcR();}
+}
+function calcR(){
+  const pax=+$('r-pax').value||0,ppax=+$('r-ppax').value||0,dsc=+$('r-dsc').value||0,ant=+$('r-ant').value||30;
+  const bruto=pax*ppax,tot=bruto*(1-dsc/100),antM=Math.round(tot*ant/100),sal=tot-antM;
+  $('rc-bruto').textContent=fmt(bruto);$('rc-dsc').textContent=fmt(bruto-tot);
+  $('rc-tot').textContent=fmt(tot);$('rc-ant').textContent=fmt(antM);$('rc-sal').textContent=fmt(sal);
+}
+function saveRes(){
+  const cli=$('r-cli').value,tc=$('r-tour').value;
+  if(!cli||!tc)return toast('Completa cliente y tour',false);
+  const t=DB.tours.find(x=>x.cod===tc);
+  const pax=+$('r-pax').value||1,ppax=+$('r-ppax').value||t.pv,dsc=+$('r-dsc').value||0,ant=+$('r-ant').value||30,dias=+$('r-dias').value||3;
+  const bruto=pax*ppax,total=bruto*(1-dsc/100),antValor=Math.round(total*ant/100),sal=total-antValor;
+  const id='RES-'+DB.nextRes++;const fecha=$('r-fecha').value||today();
+  const vencSal=addD(fecha,dias);
+  const rv={id,fecha,cli,tourCod:tc,tourNom:t.nom,pax,dsc,bruto,total,antPct:ant,antValor,antCobrado:0,sal,salCobrado:0,vencSal,idioma:$('r-idioma').value,estado:'Confirmada'};
+  DB.reservas.push(rv);
+  DB.cxc.push({id:id+'-ANT',res:id,cli,tour:t.nom,fechaTour:fecha,tipo:'Anticipo',valor:antValor,cobrado:0,saldo:antValor,venc:fecha,resObj:rv});
+  DB.cxc.push({id:id+'-SAL',res:id,cli,tour:t.nom,fechaTour:fecha,tipo:'Saldo',valor:sal,cobrado:0,saldo:sal,venc:vencSal,resObj:rv});
+  t.res++;t.paxMes+=pax;
+  const cl=DB.clientes.find(x=>x.nombre===cli);if(cl){cl.reservas++;cl.pax+=pax;}
+  $('r-num').value='RES-'+DB.nextRes;calcR();
+  toast(`Reserva ${id} confirmada — ${fmt(total)}`);
+}
+function renderRL(){
+  let tot=0;
+  $('rl-body').innerHTML=DB.reservas.map(r=>{tot+=r.total;
+    const antC=r.antCobrado||DB.cxc.find(x=>x.id===r.id+'-ANT')?.cobrado||0;
+    const salC=r.salCobrado||DB.cxc.find(x=>x.id===r.id+'-SAL')?.cobrado||0;
+    const cobT=antC+salC;const est=cobT>=r.total?'bs2':cobT>0?'bw2':'bd2';
+    const estTxt=cobT>=r.total?'Cobrado':cobT>0?'Parcial':'Pendiente';
+    return `<tr><td>${r.id}</td><td>${r.fecha}</td><td>${r.cli}</td><td>${r.tourNom}</td><td>${r.pax}</td><td>${fmt(r.total)}</td><td>${fmt(r.antValor)}</td><td>${fmt(r.sal)}</td><td><span class="bdg ${est}">${estTxt}</span></td><td><span class="bdg bi">${r.estado}</span></td></tr>`;
+  }).join('');
+  $('rl-tot').textContent='Total: '+fmt(tot);
+}
+
+// ══════════════════════════════════════════════════
+// TOURS OPERATIVO
+// ══════════════════════════════════════════════════
+function rTours(){
+  $('tour-op-body').innerHTML=DB.tours.map(t=>{
+    const mg=t.pv>0?(t.pv-t.co)/t.pv*100:0;const cls=mg>35?'bs2':mg>20?'bw2':'bd2';
+    return `<tr><td>${t.cod}</td><td>${t.nom}</td><td>${t.tipo}</td><td>${t.dur}</td><td>${t.cap}</td><td>USD ${t.pv}</td><td>USD ${t.co}</td><td><span class="bdg ${cls}">${fmtP(mg)}</span></td><td>${t.res}</td><td>${t.paxMes}</td></tr>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════════════
+// EGRESOS
+// ══════════════════════════════════════════════════
+function rEgresos(){
+  const ps=$('eg-pv');ps.innerHTML='<option value="">—</option>';DB.proveedores.forEach(p=>ps.innerHTML+=`<option>${p.nombre}</option>`);
+  const rs=$('eg-res');rs.innerHTML='<option value="">— (gasto general) —</option>';DB.reservas.forEach(r=>rs.innerHTML+=`<option value="${r.id}">${r.id} · ${r.tourNom}</option>`);
+  $('eg-fecha').value=today();
+}
+function calcE(){$('eg-tv').textContent=fmt(+$('eg-m').value||0);}
+function saveEg(){
+  const m=+$('eg-m').value||0;if(!m)return toast('Ingresa monto',false);
+  const forma=$('eg-forma').value,dias=+$('eg-dias').value||30;
+  const id='EG-'+String(DB.egresos.length+1).padStart(3,'0');
+  const eg={id,fecha:$('eg-fecha').value||today(),pv:$('eg-pv').value||'—',cat:$('eg-cat').value,res:$('eg-res').value||'—',forma,monto:m,total:m};
+  DB.egresos.push(eg);
+  const pv=DB.proveedores.find(x=>x.nombre===eg.pv);if(pv)pv.pagos+=m;
+  if(forma==='Crédito')DB.cxp.push({id,fecha:eg.fecha,pv:eg.pv,cat:eg.cat,valor:m,abonado:0,saldo:m,venc:addD(eg.fecha,dias)});
+  $('eg-m').value='';calcE();toast('Egreso registrado');
+}
+function renderEH(){
+  let tot=0;
+  $('eh-body').innerHTML=DB.egresos.map(e=>{tot+=e.monto;
+    return `<tr><td>${e.fecha}</td><td>${e.pv}</td><td>${e.cat}</td><td>${e.res}</td><td><span class="bdg ${e.forma==='Contado'?'bs2':'bw2'}">${e.forma}</span></td><td>${fmt(e.monto)}</td></tr>`;
+  }).join('');
+  $('eh-stot').textContent=fmt(tot);$('eh-tot').textContent='Total: '+fmt(tot);
+}
+
+// ══════════════════════════════════════════════════
+// CxC
+// ══════════════════════════════════════════════════
+function rCxc(){
+  let tot=0,venc=0,vig=0,cob=0;
+  DB.cxc.forEach(c=>{const e=estad(c);if(c.saldo<=0)cob+=c.valor;else if(e.cls==='bd2')venc+=c.saldo;else vig+=c.saldo;tot+=c.saldo;});
+  $('cxc-m').innerHTML=`
+    <div class="m"><div class="ml">Total por cobrar</div><div class="mv">${fmt(DB.cxc.reduce((a,c)=>a+c.saldo,0))}</div></div>
+    <div class="m"><div class="ml">Anticipos pdte.</div><div class="mv">${fmt(DB.cxc.filter(c=>c.tipo==='Anticipo'&&c.saldo>0).reduce((a,c)=>a+c.saldo,0))}</div></div>
+    <div class="m"><div class="ml">Saldos pdte.</div><div class="mv wa">${fmt(DB.cxc.filter(c=>c.tipo==='Saldo'&&c.saldo>0).reduce((a,c)=>a+c.saldo,0))}</div></div>
+    <div class="m"><div class="ml">Vencida</div><div class="mv dn">${fmt(venc)}</div></div>
+    <div class="m"><div class="ml">Cobrado</div><div class="mv up">${fmt(DB.cxc.reduce((a,c)=>a+c.cobrado,0))}</div></div>
+  `;
+  let al='';
+  DB.cxc.forEach(c=>{const e=estad(c);if(e.cls==='bd2')al+=`<div class="al al-d"><i class="ti ti-alert-triangle" aria-hidden="true"></i> ${c.id} — ${c.cli} — ${c.tipo} — ${fmt(c.saldo)} — ${e.txt}</div>`;});
+  DB.cxc.forEach(c=>{const e=estad(c);if(e.cls==='bw2')al+=`<div class="al al-w"><i class="ti ti-bell" aria-hidden="true"></i> ${c.id} — ${c.cli} — ${c.tipo} — ${fmt(c.saldo)} — ${e.txt}</div>`;});
+  $('cxc-al').innerHTML=al;
+  let ptot=0;
+  $('cxc-body').innerHTML=DB.cxc.map(c=>{ptot+=c.saldo;const e=estad(c);const d=diasV(c.venc);
+    return `<tr><td>${c.id}</td><td>${c.cli}</td><td>${c.tour.split(' ').slice(0,2).join(' ')}</td><td>${c.fechaTour}</td><td>${fmt(c.valor)}</td><td><span class="bdg ${c.tipo==='Anticipo'?'bi':'bp2'}">${c.tipo}</span></td><td>${fmt(c.cobrado)}</td><td style="font-weight:500">${fmt(c.saldo)}</td><td>${c.venc}</td><td><span class="bdg ${e.cls}">${e.txt}</span></td><td>${c.saldo>0?`<button class="btn bs bg" onclick="abrirCob('${c.id}')"><i class="ti ti-cash" aria-hidden="true"></i></button>`:'—'}</td></tr>`;
+  }).join('');
+  $('cxc-tot').textContent=fmt(ptot);
+}
+function abrirCob(id){
+  DB.actCxc=id;const c=DB.cxc.find(x=>x.id===id);
+  $('ab-f').value=id;$('ab-m').value='';$('ab-d').value=today();
+  $('cxc-form').style.display='block';
+}
+function doCobro(){
+  const c=DB.cxc.find(x=>x.id===DB.actCxc);const m=+$('ab-m').value||0;
+  if(m<=0||m>c.saldo)return toast('Monto inválido',false);
+  c.cobrado+=m;c.saldo=Math.max(0,c.saldo-m);
+  $('cxc-form').style.display='none';toast('Cobro registrado');rCxc();
+}
+
+// ══════════════════════════════════════════════════
+// CxP
+// ══════════════════════════════════════════════════
+function rCxp(){
+  let tot=0,venc=0,vig=0;
+  DB.cxp.forEach(c=>{const e=estadP(c);if(e.cls==='bd2')venc+=c.saldo;else if(c.saldo>0)vig+=c.saldo;tot+=c.saldo;});
+  $('cxp-m').innerHTML=`
+    <div class="m"><div class="ml">Obligaciones total</div><div class="mv">${fmt(DB.cxp.reduce((a,c)=>a+c.valor,0))}</div></div>
+    <div class="m"><div class="ml">Saldo pendiente</div><div class="mv">${fmt(tot)}</div></div>
+    <div class="m"><div class="ml">Vencidas</div><div class="mv dn">${fmt(venc)}</div></div>
+    <div class="m"><div class="ml">Vigentes</div><div class="mv">${fmt(vig)}</div></div>
+    <div class="m"><div class="ml">Pagado</div><div class="mv up">${fmt(DB.cxp.reduce((a,c)=>a+c.abonado,0))}</div></div>
+  `;
+  let ptot=0;
+  $('cxp-body').innerHTML=DB.cxp.map(c=>{ptot+=c.saldo;const e=estadP(c);
+    return `<tr><td>${c.id}</td><td>${c.pv}</td><td>${c.cat}</td><td>${c.fecha}</td><td>${c.venc}</td><td>${fmt(c.valor)}</td><td>${fmt(c.abonado)}</td><td style="font-weight:500">${fmt(c.saldo)}</td><td><span class="bdg ${e.cls}">${e.txt}</span></td><td>${c.saldo>0?`<button class="btn bs bd" onclick="abrirPago('${c.id}')"><i class="ti ti-cash" aria-hidden="true"></i></button>`:'—'}</td></tr>`;
+  }).join('');
+  $('cxp-tot').textContent=fmt(ptot);
+}
+function abrirPago(id){
+  DB.actCxp=id;const c=DB.cxp.find(x=>x.id===id);
+  $('pg-f').value=id;$('pg-s').value=fmt(c.saldo);$('pg-m').value='';$('pg-d').value=today();
+  $('cxp-form').style.display='block';
+}
+function doPago(){
+  const c=DB.cxp.find(x=>x.id===DB.actCxp);const m=+$('pg-m').value||0;
+  if(m<=0||m>c.saldo)return toast('Monto inválido',false);
+  c.abonado+=m;c.saldo=Math.max(0,c.saldo-m);
+  $('cxp-form').style.display='none';toast('Pago registrado');rCxp();
+}
+
+// ══════════════════════════════════════════════════
+// FLUJO DE CAJA
+// ══════════════════════════════════════════════════
+function rFlujo(){
+  let caja=DB.cajaIni;
+  DB.cxc.forEach(c=>caja+=c.cobrado);
+  DB.egresos.forEach(e=>{if(e.forma==='Contado')caja-=e.monto;});
+  DB.cxp.forEach(c=>caja-=c.abonado);
+  const pCob=DB.cxc.reduce((a,c)=>a+c.saldo,0);
+  const pPag=DB.cxp.reduce((a,c)=>a+c.saldo,0);
+  const pos=caja+pCob-pPag;
+  $('fl-res').innerHTML=`
+    <div class="pr hl"><span>Saldo caja actual</span><span class="${caja>=0?'pos':'neg'}">${fmt(caja)}</span></div>
+    <div class="pr"><span style="color:var(--color-text-secondary)">+ Cobros pendientes CxC</span><span class="pos">+${fmt(pCob)}</span></div>
+    <div class="pr"><span style="color:var(--color-text-secondary)">− Pagos pendientes CxP</span><span class="neg">(${fmt(pPag)})</span></div>
+    <div class="pr tot"><span>Posición proyectada</span><span class="${pos>=0?'pos':'neg'}">${fmt(pos)}</span></div>
+    <div style="margin-top:10px"><div class="al ${pos>=0?'al-s':'al-d'}"><i class="ti ti-${pos>=0?'trending-up':'trending-down'}" aria-hidden="true"></i> ${pos>=0?'Posición de caja saludable':'Alerta: posición negativa proyectada'}</div></div>
+  `;
+  const L=['Hoy','Sem 1','Sem 2','Sem 3','Sem 4'];
+  const cobros=[caja,caja+pCob*.25,caja+pCob*.55,caja+pCob*.8,caja+pCob].map(v=>Math.round(v));
+  const pagos=[0,pPag*.3,pPag*.6,pPag*.85,pPag].map(v=>Math.round(v));
+  if(CH.fl)CH.fl.destroy();
+  CH.fl=new Chart($('cFl'),{type:'line',
+    data:{labels:L,datasets:[
+      {label:'Cobros acum.',data:cobros,borderColor:'#639922',backgroundColor:'rgba(100,153,34,.1)',fill:true,tension:.3},
+      {label:'Pagos acum.',data:pagos,borderColor:'#E24B4A',backgroundColor:'rgba(226,75,74,.08)',fill:true,tension:.3,borderDash:[4,3]}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:11},boxWidth:10}}},scales:{y:{ticks:{callback:v=>'$'+v}},x:{grid:{display:false}}}}});
+
+  const cxcS=[...DB.cxc].filter(c=>c.saldo>0).sort((a,b)=>a.venc.localeCompare(b.venc));
+  $('fl-cxc').innerHTML=cxcS.map(c=>`<tr><td>${c.id}</td><td>${c.cli.split(' ')[0]}</td><td>${c.tour.split(' ').slice(0,2).join(' ')}</td><td><span class="bdg ${c.tipo==='Anticipo'?'bi':'bp2'}">${c.tipo}</span></td><td>${c.venc}</td><td>${fmt(c.saldo)}</td></tr>`).join('')||'<tr><td colspan="6" style="text-align:center;color:var(--color-text-tertiary);padding:14px">Sin cobros pendientes</td></tr>';
+  const cxpS=[...DB.cxp].filter(c=>c.saldo>0).sort((a,b)=>a.venc.localeCompare(b.venc));
+  $('fl-cxp').innerHTML=cxpS.map(c=>`<tr><td>${c.id}</td><td>${c.pv}</td><td>${c.venc}</td><td>${fmt(c.saldo)}</td></tr>`).join('')||'<tr><td colspan="4" style="text-align:center;color:var(--color-text-tertiary);padding:14px">Sin pagos pendientes</td></tr>';
+}
+
+// ══════════════════════════════════════════════════
+// REPORTES
+// ══════════════════════════════════════════════════
+function rRv(){
+  const byT={},byI={};let totIng=0;
+  DB.reservas.forEach(r=>{
+    totIng+=r.total;
+    byT[r.tourNom]=(byT[r.tourNom]||{ing:0,pax:0,res:0,cod:r.tourCod});
+    byT[r.tourNom].ing+=r.total;byT[r.tourNom].pax+=r.pax;byT[r.tourNom].res++;
+    byI[r.idioma]=(byI[r.idioma]||0)+r.total;
+  });
+  const tk=Object.keys(byT).sort((a,b)=>byT[b].ing-byT[a].ing);
+  $('rv-m').innerHTML=`
+    <div class="m"><div class="ml">Ing. totales</div><div class="mv">${fmt(totIng)}</div></div>
+    <div class="m"><div class="ml">Reservas</div><div class="mv">${DB.reservas.length}</div></div>
+    <div class="m"><div class="ml">Pax totales</div><div class="mv">${DB.reservas.reduce((a,r)=>a+r.pax,0)}</div></div>
+    <div class="m"><div class="ml">Ticket prom./reserva</div><div class="mv">${DB.reservas.length?fmt(totIng/DB.reservas.length):'—'}</div></div>
+    <div class="m"><div class="ml">Ing./pax promedio</div><div class="mv">${DB.reservas.reduce((a,r)=>a+r.pax,0)?fmt(totIng/DB.reservas.reduce((a,r)=>a+r.pax,0)):'—'}</div></div>
+  `;
+  const cols=['#378ADD','#639922','#EF9F27','#7F77DD','#D85A30','#1D9E75'];
+  if(CH.rt)CH.rt.destroy();
+  CH.rt=new Chart($('cRt'),{type:'bar',
+    data:{labels:tk.map(k=>k.split(' ').slice(0,3).join(' ')),datasets:[{label:'Ingresos',data:tk.map(k=>Math.round(byT[k].ing)),backgroundColor:'#378ADD',borderRadius:3}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>'$'+v}},x:{ticks:{font:{size:10}},grid:{display:false}}}}});
+  const ik=Object.keys(byI);
+  if(CH.ri)CH.ri.destroy();
+  CH.ri=new Chart($('cRi'),{type:'doughnut',
+    data:{labels:ik,datasets:[{data:ik.map(k=>Math.round(byI[k])),backgroundColor:cols,borderWidth:1.5}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:11},boxWidth:10}}}}});
+  $('rv-body').innerHTML=tk.map(k=>{
+    const t=DB.tours.find(x=>x.nom===k);const co=t?t.co*byT[k].pax:0;
+    const ub=byT[k].ing-co;const mg=byT[k].ing?ub/byT[k].ing*100:0;
+    return `<tr><td>${k}</td><td>${byT[k].res}</td><td>${byT[k].pax}</td><td>${fmt(byT[k].ing)}</td><td>${fmt(co)}</td><td class="${ub>=0?'pos':'neg'}">${fmt(ub)}</td><td>${fmtP(mg)}</td><td>${fmt(byT[k].pax?byT[k].ing/byT[k].pax:0)}</td></tr>`;
+  }).join('');
+}
+
+function rOc(){
+  let totPax=0,totCap=0;
+  const rows=DB.tours.map(t=>{
+    const capMes=t.cap*4;const pct=capMes>0?t.paxMes/capMes*100:0;
+    const ing=DB.reservas.filter(r=>r.tourCod===t.cod).reduce((a,r)=>a+r.total,0);
+    const pot=capMes*t.pv;totPax+=t.paxMes;totCap+=capMes;
+    return {nom:t.nom,cap:capMes,pax:t.paxMes,pct,ing,pot};
+  });
+  const ocG=totCap?totPax/totCap*100:0;
+  $('oc-m').innerHTML=`
+    <div class="m"><div class="ml">Ocupación promedio</div><div class="mv ${ocG>60?'up':ocG>35?'wa':'dn'}">${fmtP(ocG)}</div></div>
+    <div class="m"><div class="ml">Pax vendidos</div><div class="mv">${totPax}</div></div>
+    <div class="m"><div class="ml">Capacidad total mes</div><div class="mv">${totCap} pax</div></div>
+    <div class="m"><div class="ml">Cap. no utilizada</div><div class="mv dn">${totCap-totPax} pax</div></div>
+  `;
+  if(CH.oc)CH.oc.destroy();
+  CH.oc=new Chart($('cOc'),{type:'bar',
+    data:{labels:rows.map(r=>r.nom.split(' ').slice(0,3).join(' ')),
+      datasets:[
+        {label:'Pax vendidos',data:rows.map(r=>r.pax),backgroundColor:'#378ADD',borderRadius:3},
+        {label:'Capacidad',data:rows.map(r=>r.cap),backgroundColor:'rgba(55,138,221,.2)',borderRadius:3}
+      ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:11},boxWidth:10}}},scales:{x:{ticks:{font:{size:10}},grid:{display:false}},y:{}}}});
+  $('oc-body').innerHTML=rows.map(r=>{
+    const cls=r.pct>60?'bs2':r.pct>30?'bw2':'bd2';
+    return `<tr><td>${r.nom}</td><td>${r.cap}</td><td>${r.pax}</td><td><span class="bdg ${cls}">${fmtP(r.pct)}</span></td><td>${fmt(r.ing)}</td><td>${fmt(r.pot)}</td><td>${fmtP(r.pot?r.ing/r.pot*100:0)}</td></tr>`;
+  }).join('');
+}
+
+function rCaja(){
+  let caja=DB.cajaIni,eCont=0,cobros=0,pagoCont=0,pagoCxp=0;
+  DB.cxc.forEach(c=>cobros+=c.cobrado);
+  DB.egresos.forEach(e=>{if(e.forma==='Contado'){pagoCont+=e.monto;eCont++;}});
+  DB.cxp.forEach(c=>pagoCxp+=c.abonado);
+  const sf=DB.cajaIni+cobros-pagoCont-pagoCxp;
+  $('cj-m').innerHTML=`
+    <div class="m"><div class="ml">Saldo inicial</div><div class="mv">${fmt(DB.cajaIni)}</div></div>
+    <div class="m"><div class="ml">Cobros recibidos</div><div class="mv up">${fmt(cobros)}</div></div>
+    <div class="m"><div class="ml">Pagos realizados</div><div class="mv dn">${fmt(pagoCont+pagoCxp)}</div></div>
+    <div class="m"><div class="ml">Saldo final caja</div><div class="mv ${sf>=0?'up':'dn'}">${fmt(sf)}</div></div>
+  `;
+  $('cj-b').innerHTML=`
+    <div class="pr"><span>Saldo inicial</span><span>${fmt(DB.cajaIni)}</span></div>
+    <div class="pr"><span>+ Cobros anticipos y saldos</span><span class="pos">+${fmt(cobros)}</span></div>
+    <div class="pr"><span>− Pagos operativos (contado)</span><span class="neg">(${fmt(pagoCont)})</span></div>
+    <div class="pr"><span>− Pagos a proveedores (CxP)</span><span class="neg">(${fmt(pagoCxp)})</span></div>
+    <div class="pr tot"><span>Saldo de caja final</span><span class="${sf>=0?'pos':'neg'}">${fmt(sf)}</span></div>
+  `;
+  const L=['Ini','Sem 1','Sem 2','Sem 3','Sem 4'];
+  const vals=[DB.cajaIni,DB.cajaIni+cobros*.2,DB.cajaIni+cobros*.45-pagoCont*.3,DB.cajaIni+cobros*.7-pagoCont*.6,sf].map(v=>Math.round(v));
+  if(CH.cj)CH.cj.destroy();
+  CH.cj=new Chart($('cCj'),{type:'line',
+    data:{labels:L,datasets:[{label:'Saldo caja',data:vals,borderColor:'#378ADD',backgroundColor:'rgba(55,138,221,.08)',fill:true,tension:.3}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>'$'+v}},x:{grid:{display:false}}}}});
+}
+
+// ══════════════════════════════════════════════════
+// MAESTROS
+// ══════════════════════════════════════════════════
+function rMt(){
+  $('mt-body').innerHTML=DB.tours.map(t=>{const mg=t.pv>0?(t.pv-t.co)/t.pv*100:0;const cls=mg>35?'bs2':mg>20?'bw2':'bd2';
+    return `<tr><td>${t.cod}</td><td>${t.nom}</td><td>${t.tipo}</td><td>${t.dest}</td><td>${t.dur}</td><td>${t.cap}</td><td>USD ${t.pv}</td><td>USD ${t.co}</td><td><span class="bdg ${cls}">${fmtP(mg)}</span></td></tr>`;
+  }).join('');
+}
+function addTour(){
+  const cod=$('nt-cod').value,nom=$('nt-nom').value;if(!cod||!nom)return toast('Código y nombre requeridos',false);
+  DB.tours.push({cod,nom,tipo:$('nt-tipo').value,dur:$('nt-dur').value,cap:+$('nt-cap').value||15,pv:+$('nt-pv').value||0,co:+$('nt-co').value||0,dest:$('nt-dest').value,res:0,paxMes:0});
+  toast('Tour agregado');rMt();
+}
+function rCli(){
+  $('cli-body').innerHTML=DB.clientes.map(c=>`<tr><td>${c.id}</td><td>${c.nombre}</td><td>${c.pais}</td><td>${c.tipo}</td><td>${c.idioma}</td><td>${c.reservas}</td><td>${c.pax}</td></tr>`).join('');
+}
+function addCli(){
+  const n=$('nc-n').value;if(!n)return toast('Nombre requerido',false);
+  DB.clientes.push({id:DB.clientes.length+1,nombre:n,pais:$('nc-p').value,tipo:$('nc-tp').value,email:$('nc-e').value,wa:$('nc-w').value,idioma:$('nc-i').value,reservas:0,pax:0});
+  toast('Cliente agregado');rCli();
+  const s=$('r-cli');if(s){s.innerHTML='<option value="">— elegir —</option>';DB.clientes.forEach(c=>s.innerHTML+=`<option>${c.nombre}</option>`);}
+}
+function rPv(){
+  $('pv-body').innerHTML=DB.proveedores.map(p=>`<tr><td>${p.id}</td><td>${p.nombre}</td><td>${p.tipo}</td><td>${p.contacto}</td><td>${p.tarifa}</td><td>${fmt(p.pagos)}</td></tr>`).join('');
+}
+function addPv(){
+  const n=$('npv-n').value;if(!n)return toast('Nombre requerido',false);
+  DB.proveedores.push({id:DB.proveedores.length+1,nombre:n,tipo:$('npv-t').value,contacto:$('npv-c').value,tarifa:$('npv-tr').value,pagos:0});
+  toast('Proveedor agregado');rPv();
+}
+
+// ══════════════════════════════════════════════════
+// RELOJ + INIT
+// ══════════════════════════════════════════════════
+// ══════════════════════════════════════════════════
+// PERSISTENCIA — EXPORTAR / IMPORTAR / AUTOSAVE
+// ══════════════════════════════════════════════════
+const SAVE_KEY = 'andes_travel_erp';
+
+function saveLocal(){
+  try{localStorage.setItem(SAVE_KEY, JSON.stringify({db:DB, ts:Date.now()}));}
+  catch(e){/* storage lleno o bloqueado */}
+}
+
+function loadLocal(){
+  try{
+    const raw=localStorage.getItem(SAVE_KEY);
+    if(!raw)return false;
+    const parsed=JSON.parse(raw);
+    Object.assign(DB, parsed.db);
+    return true;
+  }catch(e){return false;}
+}
+
+function exportDB(){
+  const payload = JSON.stringify({version:'1.0', exportedAt: new Date().toISOString(), db: DB}, null, 2);
+  const blob = new Blob([payload], {type:'application/json'});
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href = url;
+  a.download = `andes_travel_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  toast('Datos exportados correctamente');
+}
+
+function importDB(input){
+  const file = input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try{
+      const parsed = JSON.parse(e.target.result);
+      const source = parsed.db || parsed; // compatible con exportación directa
+      Object.assign(DB, source);
+      saveLocal();
+      rDash();
+      toast('Datos importados — dashboard actualizado');
+    } catch(err){
+      toast('Archivo inválido — revisa el formato JSON', false);
+    }
+  };
+  reader.readAsText(file);
+  input.value = ''; // permite reimportar el mismo archivo
+}
+
+// Auto-guardar cada vez que cambia un dato clave
+const _origSaveRes = saveRes;
+saveRes = function(){ _origSaveRes(); saveLocal(); };
+const _origSaveEg = saveEg;
+saveEg = function(){ _origSaveEg(); saveLocal(); };
+const _origDoCobro = doCobro;
+doCobro = function(){ _origDoCobro(); saveLocal(); };
+const _origDoPago = doPago;
+doPago = function(){ _origDoPago(); saveLocal(); };
+const _origAddTour = addTour;
+addTour = function(){ _origAddTour(); saveLocal(); };
+const _origAddCli = addCli;
+addCli = function(){ _origAddCli(); saveLocal(); };
+const _origAddPv = addPv;
+addPv = function(){ _origAddPv(); saveLocal(); };
+
+// ══════════════════════════════════════════════════
+// RELOJ + INIT
+// ══════════════════════════════════════════════════
+function tick(){$('clock').textContent=new Date().toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'});}
+tick();setInterval(tick,30000);
+
+const restored = loadLocal();
+if(!restored) seed();   // primera vez: carga datos demo
+rDash();
+</script>
